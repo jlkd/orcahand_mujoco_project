@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Experiment outputs
+runs/
+
+# Vendored third-party upstream clones (kept locally, not versioned here)
+third_party/
+
+# Nested repos pushed separately to github.com/jlkd
+orcahand_description/
+orca_sim/

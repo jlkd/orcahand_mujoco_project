@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<mujoco model="ORCA hand right cylinder grasp scene">
+
+  <include file="../orca_sim/src/orca_sim/models/v2/assets/scene.xml"/>
+  <include file="../orca_sim/src/orca_sim/models/v2/assets/options.xml"/>
+  <include file="../orca_sim/src/orca_sim/models/v2/mjcf/orcahand_right.mjcf"/>
+
+  <worldbody>
+    <!-- Palm-up mount from the official v2 cube-orientation task. -->
+    <body name="right_mount" pos="0 0 0.16" quat="0 0.70710678 0.70710678 0">
+      <include file="../orca_sim/src/orca_sim/models/v2/mjcf/orcahand_right_body.xml"/>
+    </body>
+
+    <!-- A 90 mm long, 28 mm diameter cylinder placed across the palm. -->
+    <body name="task_cylinder" pos="0.181 -0.004 0.187" quat="0.70710678 0.70710678 0 0">
+      <freejoint name="cylinder_freejoint"/>
+      <geom
+        name="task_cylinder_geom"
+        type="cylinder"
+        size="0.014 0.045"
+        mass="0.045"
+        rgba="0.95 0.42 0.08 1"
+        friction="1.8 0.02 0.002"
+        condim="4"
+      />
+      <site
+        name="task_cylinder_center"
+        type="sphere"
+        size="0.002"
+        rgba="1 1 1 0"
+      />
+    </body>
+
+    <!-- Non-colliding marker for the nominal holding region. -->
+    <site
+      name="cylinder_hold_target"
+      type="sphere"
+      pos="0.181 -0.004 0.187"
+      size="0.006"
+      rgba="0.1 0.8 0.2 0.18"
+    />
+  </worldbody>
+
+  <keyframe>
+    <key name="startup_pose"/>
+  </keyframe>
+
+</mujoco>

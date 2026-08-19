@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<mujoco model="ORCA right-hand attachment">
+  <!--
+    The upstream ORCA limits and body orientations are authored in radians.
+    MjSpec compiles this attachment independently before composing it with the
+    arm, so the unit must be explicit here.  Without this declaration MuJoCo's
+    default degree compiler shrinks every ORCA joint range by 57.3x.
+  -->
+  <compiler angle="radian"/>
+
+  <!--
+    Adapter model used by MjSpec to mount the official ORCA Hand subtree on a
+    robot-arm attachment site.  The frame rotation is calibrated for a
+    palm-down tabletop grasp when attached to the Panda flange.
+  -->
+  <include file="../orca_sim/src/orca_sim/models/v2/mjcf/orcahand_right.mjcf"/>
+
+  <!-- Panda already supplies the shared white material. -->
+  <asset>
+    <material name="black" rgba="0.1569 0.1569 0.1569 1" shininess="0.5" specular="0.1"/>
+  </asset>
+
+  <worldbody>
+    <body name="orca_mount" quat="0 0 0 1">
+      <include file="../orca_sim/src/orca_sim/models/v2/mjcf/orcahand_right_body.xml"/>
+      <!-- Nominal cylinder center copied from the upstream palm grasp scene. -->
+      <site
+        name="orca_grasp_site"
+        type="sphere"
+        pos="-0.004 0.181 -0.027"
+        size="0.007"
+        rgba="0.1 0.9 0.2 0.2"
+      />
+    </body>
+  </worldbody>
+</mujoco>
