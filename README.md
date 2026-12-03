@@ -1,4 +1,7 @@
-# ORCA Hand MuJoCo RL Project
+﻿# ORCA Hand MuJoCo RL Project
+
+> **来源与范围**：任务、PPO 训练与评测由本人完成；ORCA 手与机械臂资产来自上游 orcahand_description / orca_sim（遵循其许可）。结果为仿真结果，未做实机验证。
+
 
 This project runs the official ORCA Hand models in MuJoCo and trains continuous-control policies with Stable-Baselines3. It keeps the upstream repositories unchanged in `orcahand_description/` and `orca_sim/`.
 
@@ -62,11 +65,11 @@ environment because it already contains PyTorch, Stable-Baselines3,
 Gymnasium, and MuJoCo together:
 
 ```bash
-cd /home/jykd/orcahand_mujoco_project
+cd ~/orcahand_mujoco_project
 source .venv/bin/activate
 
 # PPO training/replay interpreter used by the OpenArm reference run
-/home/jykd/env_isaaclab/bin/python -c \
+python -c \
   "import torch, stable_baselines3, mujoco; print(torch.__version__, mujoco.__version__)"
 ```
 
@@ -143,7 +146,7 @@ Train the separate right-side physical-grasp policy:
 Train the OpenArm + ORCA contact-only residual policy:
 
 ```bash
-PYTHONPATH=src:orca_sim/src /home/jykd/env_isaaclab/bin/python scripts/train.py \
+PYTHONPATH=src:orca_sim/src python scripts/train.py \
   --task openarm_physical_grasp_residual --algo ppo --bootstrap-arm \
   --timesteps 10240 --run-dir runs/openarm_orca_physical_grasp_ppo
 ```
@@ -250,7 +253,7 @@ settings.
 A quick final-checkpoint comparison, including the fixed motion prior, is:
 
 ```bash
-PYTHONPATH=src:orca_sim/src /home/jykd/env_isaaclab/bin/python \
+PYTHONPATH=src:orca_sim/src python \
   scripts/compare_algorithms.py \
   --task physical_grasp_right_residual \
   --ppo-checkpoint runs/physical_grasp_right_residual_ppo_reference/final_model.zip \
@@ -375,9 +378,9 @@ env -u MUJOCO_GL .venv/bin/python scripts/evaluate.py \
 Show the trained OpenArm + ORCA policy:
 
 ```bash
-cd /home/jykd/orcahand_mujoco_project
+cd ~/orcahand_mujoco_project
 env -u MUJOCO_GL PYTHONPATH=src:orca_sim/src \
-  /home/jykd/env_isaaclab/bin/python scripts/evaluate.py \
+  python scripts/evaluate.py \
   runs/openarm_orca_physical_grasp_ppo/final_model.zip \
   --episodes 1 --human
 ```
@@ -386,7 +389,7 @@ Record the same policy headlessly:
 
 ```bash
 MUJOCO_GL=egl PYTHONPATH=src:orca_sim/src \
-  /home/jykd/env_isaaclab/bin/python scripts/evaluate.py \
+  python scripts/evaluate.py \
   runs/openarm_orca_physical_grasp_ppo/final_model.zip \
   --episodes 1 --video artifacts/openarm_orca_physical_grasp_ppo.mp4
 ```
